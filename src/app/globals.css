@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #101416;
+  --color-surface: #1a2023;
+  --color-primary: #9bc7bc;
+  --color-ink: #e4eae8;
+  --color-muted: #a1afac;
+  --color-line: #2d3839;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --animate-breathe: breathe 5s ease-in-out infinite;
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Headings receive focus from code, only so that screen readers announce the new step. */
+h1:focus {
+  outline: none;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+textarea {
+  field-sizing: content;
+  resize: none;
+}
